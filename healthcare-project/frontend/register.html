@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - HealthSync</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: var(--secondary-color);
+        }
+
+        .split-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .form-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .image-side {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1551076805-e18690c5e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .image-side {
+                display: block;
+            }
+        }
+
+        .login-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-color);
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .role-btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .role-btn.active {
+            background: var(--white);
+            color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="split-layout animate-fade-in">
+        <div class="form-side">
+            <div class="login-card">
+                <div class="text-center mb-4">
+                    <a href="landing.html" class="navbar-brand" style="justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        HealthSync
+                    </a>
+                    <h2 class="mt-4" style="font-size: 1.25rem; font-weight: 600; color: var(--primary-color);">Create
+                        an Account</h2>
+                    <p style="font-size: 0.875rem;">Join HealthSync to manage your health seamlessly</p>
+                </div>
+
+                <div class="text-center mb-2" style="font-size: 0.875rem; font-weight: 500;">I am a...</div>
+                <div class="role-selector">
+                    <div class="role-btn active" onclick="selectRole(this, 'patient')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Patient
+                    </div>
+                    <div class="role-btn" onclick="selectRole(this, 'doctor')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                        Doctor
+                    </div>
+                </div>
+
+                <form action="doctor-dashboard.html" method="GET">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control mt-1" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms" style="font-size: 0.875rem; margin-bottom: 0;">I agree to the Terms &
+                            Conditions</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                </form>
+
+                <p class="text-center mt-3" style="font-size: 0.875rem;">
+                    Already have an account? <a href="login.html" style="font-weight: 600;">Log in</a>
+                </p>
+            </div>
+        </div>
+        <div class="image-side"></div>
+    </div>
+
+    <script>
+        function selectRole(element, role) {
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Update form action based on selected role
+            const form = document.querySelector('form');
+            if (role === 'patient') {
+                form.action = 'patient-dashboard.html';
+            } else if (role === 'doctor') {
+                form.action = 'doctor-dashboard.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

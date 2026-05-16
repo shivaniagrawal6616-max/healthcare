@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - HealthSync</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .records-header {
+            padding: 3rem 0 2rem;
+        }
+        .records-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .records-header p {
+            max-width: 600px;
+        }
+
+        .records-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-bar input {
+            padding-left: 2.5rem;
+        }
+
+        .search-bar svg {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .table-container {
+            background-color: var(--white);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        th {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background-color: #fafbfc;
+        }
+
+        td {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .condition-cell {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-light);
+        }
+
+        .action-cell svg {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .action-cell svg:hover {
+            color: var(--primary-color);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .page-numbers {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .page-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .page-btn:hover:not(.active) {
+            background: var(--bg-color);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .info-card {
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .info-card.blue {
+            background-color: var(--secondary-color);
+            border: 1px solid #cce0f5;
+        }
+
+        .info-card.grey {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-card.blue .info-icon {
+            background-color: #cce0f5;
+            color: var(--primary-color);
+        }
+
+        .info-card.grey .info-icon {
+            background-color: var(--bg-color);
+            color: var(--text-secondary);
+        }
+
+        .badge-monitoring {
+            background-color: #ffedd5;
+            color: #c2410c;
+        }
+        
+        .badge-active {
+            background-color: #e0e7ff;
+            color: #4338ca;
+        }
+
+        @media (max-width: 768px) {
+            .info-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="navbar-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/><circle cx="12" cy="12" r="3"/></svg>
+                HealthSync
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="symptoms.html" class="nav-link">Symptoms</a>
+                <a href="medical-records.html" class="nav-link active">Medical History</a>
+                <a href="#" class="nav-link">Update Records</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></button>
+                <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-fade-in">
+        <section class="records-header">
+            <h1>Medical Records</h1>
+            <p>Manage and review your historical clinical data. This timeline provides a professional overview of your health conditions and diagnostic history.</p>
+        </section>
+
+        <section>
+            <div class="records-toolbar card mb-0" style="padding: 1.5rem; border-radius: var(--radius-md) var(--radius-md) 0 0; border-bottom: none; margin-bottom: 0;">
+                <div class="search-bar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" class="form-control" placeholder="Search conditions or dates...">
+                </div>
+                <div class="toolbar-actions">
+                    <button class="btn btn-outline" style="background: var(--white); color: var(--text-primary); border-color: var(--border-color);">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 0.5rem;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                        Filter
+                    </button>
+                    <button class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 0.5rem;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        New Record
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date &darr;</th>
+                            <th>Condition</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Oct 24, 2023</td>
+                            <td class="condition-cell">Acute Bronchitis</td>
+                            <td>Respiratory</td>
+                            <td><span class="badge badge-success">Resolved</span></td>
+                            <td class="action-cell">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Aug 12, 2023</td>
+                            <td class="condition-cell">Seasonal Allergies</td>
+                            <td>Immunology</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td class="action-cell">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jun 05, 2023</td>
+                            <td class="condition-cell">Type 2 Diabetes Checkup</td>
+                            <td>Endocrinology</td>
+                            <td><span class="badge badge-monitoring">Monitoring</span></td>
+                            <td class="action-cell">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Mar 19, 2023</td>
+                            <td class="condition-cell">Hypertension Follow-up</td>
+                            <td>Cardiology</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td class="action-cell">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jan 10, 2023</td>
+                            <td class="condition-cell">Common Cold</td>
+                            <td>General</td>
+                            <td><span class="badge badge-success">Resolved</span></td>
+                            <td class="action-cell">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <div>Showing 1 to 5 of 24 records</div>
+                <div class="page-numbers">
+                    <button class="page-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                </div>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card blue">
+                    <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.125rem; color: var(--primary-color);">Confidentiality Notice</h3>
+                        <p style="margin-bottom: 0; font-size: 0.875rem;">Your medical records are encrypted and stored according to strict healthcare privacy regulations (HIPAA). Only authorized medical personnel can access these documents.</p>
+                    </div>
+                </div>
+                <div class="info-card grey">
+                    <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.125rem;">Missing a record?</h3>
+                        <p style="margin-bottom: 0; font-size: 0.875rem;">If a recent consultation or diagnosis is not appearing in your history, please contact our records department or sync your external provider data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong style="color: var(--text-primary);">HealthSync</strong>
+                <p class="mt-1 mb-0" style="font-size: 0.75rem;">© 2024 HealthSync Systems. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support Contact</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

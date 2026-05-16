@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - HealthSync</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .symptom-card {
+            max-width: 700px;
+            margin: 4rem auto;
+            padding: 3rem;
+        }
+
+        .symptom-card h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .symptom-card > p {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .symptom-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background-color: var(--bg-color);
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .symptom-checkbox:hover {
+            border-color: var(--border-color);
+        }
+
+        .symptom-checkbox input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .severity-slider-container {
+            margin: 2rem 0 3rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: var(--secondary-color);
+            border-radius: 3px;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="navbar-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/><circle cx="12" cy="12" r="3"/></svg>
+                HealthSync
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="symptoms.html" class="nav-link active">Symptoms</a>
+                <a href="medical-records.html" class="nav-link">Medical History</a>
+                <a href="#" class="nav-link">Update Records</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></button>
+                <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+                <div class="avatar">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-fade-in">
+        <div class="card symptom-card">
+            <h1>Symptom Checker</h1>
+            <p>Describe your symptoms below to help us monitor your health trends.</p>
+
+            <form action="result.html" method="GET">
+                <div class="form-group mb-4">
+                    <label class="form-label" style="color: var(--primary-color);">Describe how you feel</label>
+                    <textarea class="form-control" placeholder="e.g. Mild headache starting this morning, localized behind the eyes..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" style="color: var(--primary-color);">Common Symptoms</label>
+                    <div class="symptom-grid">
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="fever">
+                            <span style="font-size: 0.875rem; font-weight: 500;">Fever or Chills</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="cough">
+                            <span style="font-size: 0.875rem; font-weight: 500;">Cough</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="fatigue">
+                            <span style="font-size: 0.875rem; font-weight: 500;">Fatigue</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="aches">
+                            <span style="font-size: 0.875rem; font-weight: 500;">Muscle Aches</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="taste">
+                            <span style="font-size: 0.875rem; font-weight: 500;">Loss of Taste/Smell</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptoms" value="throat">
+                            <span style="font-size: 0.875rem; font-weight: 500;">Sore Throat</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="severity-slider-container border-top pt-4" style="border-top: 1px solid var(--border-color); padding-top: 2rem;">
+                    <div class="slider-header">
+                        <label class="form-label mb-0" style="color: var(--primary-color);">Overall Severity</label>
+                        <span id="severityLabel" style="font-weight: 700; color: var(--primary-color);">Moderate</span>
+                    </div>
+                    <input type="range" id="severitySlider" min="1" max="3" value="2" step="1">
+                    <div class="slider-labels">
+                        <span>Mild</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="padding: 1rem; font-size: 1.125rem;">Submit Records</button>
+                <p class="text-center mt-3" style="font-size: 0.75rem; color: var(--text-light);">Your data is encrypted and shared only with your clinician.</p>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong style="color: var(--text-primary);">HealthSync</strong>
+                <p class="mt-1 mb-0" style="font-size: 0.75rem;">© 2024 HealthSync Systems. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support Contact</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

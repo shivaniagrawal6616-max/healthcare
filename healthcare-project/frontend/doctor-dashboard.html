@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Aarogya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboards.css">
+</head>
+<body class="doctor-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon dark-bg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg></div>
+                <div>
+                    <strong>Aarogya</strong>
+                    <span class="sub-logo text-xs">Doctor Portal</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Dashboard
+            </a>
+            <a href="#" class="sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Patients
+            </a>
+            <a href="#" class="sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Medical Records
+            </a>
+            <a href="#" class="sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                AI Assistant
+            </a>
+            <a href="#" class="sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-danger btn-block emergency-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                EMERGENCY ALERT
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="doctor-main-wrapper">
+        <header class="doctor-header">
+            <h1 class="header-title">Clinical Overview</h1>
+            
+            <div class="header-right">
+                <div class="search-bar-container bg-light">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-secondary"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search patients, records, or symptoms..." class="search-input bg-transparent border-0">
+                </div>
+
+                <div class="header-actions">
+                    <button class="icon-btn bg-light rounded"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="notification-dot"></span></button>
+                    <button class="icon-btn bg-light rounded"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                    
+                    <div class="user-profile ml-3">
+                        <div class="user-info text-right">
+                            <span class="user-name font-bold">Dr. Arjun Mehta</span>
+                            <span class="user-status text-xs text-secondary">Senior Cardiologist</span>
+                        </div>
+                        <div class="avatar border-0">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Dr. Arjun Mehta">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="doctor-content">
+            <div class="top-cards-row">
+                <div class="stat-card card">
+                    <div class="stat-card-header">
+                        <div class="icon-circle primary-light-bg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                        <span class="trend-indicator text-success font-bold">+2m</span>
+                    </div>
+                    <div class="stat-card-body mt-4">
+                        <span class="text-secondary text-sm">Avg. Consult Time</span>
+                        <div class="stat-value">22<span class="unit">m</span></div>
+                    </div>
+                </div>
+
+                <div class="ai-assistant-card card dark-theme">
+                    <div class="ai-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline><polyline points="7.5 19.79 7.5 14.6 3 12"></polyline><polyline points="21 12 16.5 14.6 16.5 19.79"></polyline><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        <h3>AI Clinical Assistant</h3>
+                    </div>
+                    <p class="ai-desc">Predicted patient surge for Tuesday between 10 AM - 1 PM. Recommend reviewing Aditi Sharma's lab results (#P-1024) before her 2:30 PM appointment.</p>
+                    <a href="#" class="view-analysis-link">VIEW ANALYSIS <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            </div>
+
+            <div class="update-record-section card mt-4">
+                <div class="section-top-header">
+                    <div class="d-flex align-center gap-2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                        <h2 class="mb-0">Update Medical Record</h2>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-ghost text-secondary">Discard Changes</button>
+                        <button class="btn btn-primary teal-btn">Save & Update Record</button>
+                    </div>
+                </div>
+
+                <div class="form-grid mt-4">
+                    <div class="patient-select-col">
+                        <div class="form-group">
+                            <label class="form-label text-xs font-bold text-secondary text-uppercase">SELECT PATIENT</label>
+                            <select class="form-control custom-select bg-light">
+                                <option>#P-1024 - Aditi Sharma</option>
+                            </select>
+                        </div>
+                        
+                        <div class="patient-summary-card bg-light rounded p-3 mt-2">
+                            <div class="d-flex align-center gap-3 mb-3">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&q=80" alt="Aditi Sharma" class="rounded-circle" width="48" height="48" style="object-fit: cover;">
+                                <div>
+                                    <strong class="d-block">Aditi Sharma</strong>
+                                    <span class="text-xs text-secondary">ID: #P-1024</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-between mt-2">
+                                <div>
+                                    <span class="text-xs text-secondary d-block">AGE</span>
+                                    <strong>28 Yrs</strong>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-secondary d-block">GENDER</span>
+                                    <strong>Female</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <label class="form-label text-xs font-bold text-secondary text-uppercase">ENTRY DATE/TIME</label>
+                            <div class="d-flex gap-2">
+                                <div class="input-with-icon flex-1 bg-light rounded">
+                                    <input type="text" value="24-10-2023" class="form-control bg-transparent border-0" readonly>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-secondary mx-2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                </div>
+                                <div class="input-with-icon flex-1 bg-light rounded">
+                                    <input type="text" value="14:30" class="form-control bg-transparent border-0" readonly>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-secondary mx-2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vitals-col">
+                        <div class="vitals-cards">
+                            <div class="vital-input-card card">
+                                <label class="text-xs font-bold text-secondary text-uppercase">BLOOD PRESSURE (BP)</label>
+                                <div class="vital-value-input mt-2">
+                                    <span class="text-2xl font-bold">120/80</span>
+                                    <span class="text-sm text-secondary ml-2">mmHg</span>
+                                </div>
+                                <div class="vital-bar bg-light mt-3"><div class="vital-fill teal-bg" style="width: 60%;"></div></div>
+                            </div>
+                            <div class="vital-input-card card">
+                                <label class="text-xs font-bold text-secondary text-uppercase">HEART RATE</label>
+                                <div class="vital-value-input mt-2">
+                                    <span class="text-2xl font-bold">72</span>
+                                    <span class="text-sm text-secondary ml-2">BPM</span>
+                                </div>
+                                <div class="vital-bar bg-light mt-3"><div class="vital-fill teal-bg" style="width: 40%;"></div></div>
+                            </div>
+                            <div class="vital-input-card card">
+                                <label class="text-xs font-bold text-secondary text-uppercase">SPO2 LEVEL</label>
+                                <div class="vital-value-input mt-2">
+                                    <span class="text-2xl font-bold">98</span>
+                                    <span class="text-sm text-secondary ml-2">%</span>
+                                </div>
+                                <div class="vital-bar bg-light mt-3"><div class="vital-fill teal-bg" style="width: 90%;"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="text-inputs-row mt-4">
+                            <div class="form-group flex-1">
+                                <label class="form-label text-xs font-bold text-secondary text-uppercase">SYMPTOMS & OBSERVATIONS</label>
+                                <textarea class="form-control bg-light border-0" rows="4">Patient reports mild chest pain and shortness of breath...</textarea>
+                            </div>
+                            <div class="flex-1 d-flex flex-col gap-3">
+                                <div class="form-group mb-0">
+                                    <label class="form-label text-xs font-bold text-secondary text-uppercase">DIAGNOSIS / DISEASE</label>
+                                    <input type="text" class="form-control bg-light border-0" value="E.g. Mild Hypertension, Viral Infection">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label text-xs font-bold text-secondary text-uppercase">PRESCRIBED MEDICATION</label>
+                                    <input type="text" class="form-control bg-light border-0" value="E.g. Amlodipine 5mg OD x 14 days">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="patient-management-section card mt-4">
+                <div class="section-top-header">
+                    <div class="d-flex align-center gap-2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        <h2 class="mb-0">Patient Management</h2>
+                    </div>
+                    <a href="#" class="view-all-link teal-text font-bold text-sm">VIEW ALL PATIENTS <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <table class="records-table w-100">
+                        <thead class="bg-light text-xs text-secondary">
+                            <tr>
+                                <th class="text-left font-bold py-3 px-4">PATIENT ID</th>
+                                <th class="text-left font-bold py-3 px-4">NAME</th>
+                                <th class="text-left font-bold py-3 px-4">DEMOGRAPHICS</th>
+                                <th class="text-left font-bold py-3 px-4">LAST VISIT</th>
+                                <th class="text-left font-bold py-3 px-4">STATUS</th>
+                                <th class="text-right font-bold py-3 px-4">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-3 px-4 teal-text font-medium">#P-1024</td>
+                                <td class="py-3 px-4">
+                                    <div class="d-flex align-center gap-2">
+                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=30&q=80" class="rounded-circle" width="24" height="24" style="object-fit: cover;">
+                                        <span class="font-bold">Aditi Sharma</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4 text-secondary">28 / Female</td>
+                                <td class="py-3 px-4 text-secondary">20 Oct 2023</td>
+                                <td class="py-3 px-4"><span class="badge badge-success text-xs px-3 py-1 rounded-full" style="background-color: #6ee7b7; color: white;">STABLE</span></td>
+                                <td class="py-3 px-4 text-right">
+                                    <button class="btn btn-sm text-white" style="background-color: #0f172a; border-radius: 6px;">View Records</button>
+                                </td>
+                            </tr>
+                            <!-- Add more rows if needed to fill space -->
+                            <tr>
+                                <td class="py-3 px-4 teal-text font-medium">#P-1025</td>
+                                <td class="py-3 px-4">
+                                    <div class="d-flex align-center gap-2">
+                                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=30&q=80" class="rounded-circle" width="24" height="24" style="object-fit: cover;">
+                                        <span class="font-bold">Rahul Verma</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4 text-secondary">45 / Male</td>
+                                <td class="py-3 px-4 text-secondary">18 Oct 2023</td>
+                                <td class="py-3 px-4"><span class="badge badge-warning text-xs px-3 py-1 rounded-full">REVIEW</span></td>
+                                <td class="py-3 px-4 text-right">
+                                    <button class="btn btn-sm text-white" style="background-color: #0f172a; border-radius: 6px;">View Records</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
