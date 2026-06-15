@@ -23,34 +23,11 @@
         </div>
         
         <nav class="sidebar-nav">
-            <a href="#" class="sidebar-link active">
+            <a href="#" class="sidebar-link active" id="navDashboard">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                 Dashboard
             </a>
-            <a href="#" class="sidebar-link">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                Patients
-            </a>
-            <a href="#" class="sidebar-link">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                Medical Records
-            </a>
-            <a href="#" class="sidebar-link">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-                AI Assistant
-            </a>
-            <a href="#" class="sidebar-link">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                Analytics
-            </a>
         </nav>
-
-        <div class="sidebar-footer">
-            <button class="btn btn-danger btn-block emergency-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                EMERGENCY ALERT
-            </button>
-        </div>
     </aside>
 
     <!-- Main Content -->
@@ -59,22 +36,15 @@
             <h1 class="header-title">Clinical Overview</h1>
             
             <div class="header-right">
-                <div class="search-bar-container bg-light">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-secondary"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" placeholder="Search patients, records, or symptoms..." class="search-input bg-transparent border-0">
-                </div>
-
                 <div class="header-actions">
                     <button class="icon-btn bg-light rounded"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="notification-dot"></span></button>
                     <button class="icon-btn bg-light rounded"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
                     
                     <div class="user-profile ml-3">
+                        <button id="logoutBtn" class="btn btn-outline btn-sm" style="margin-right: 15px;">Logout</button>
                         <div class="user-info text-right">
-                            <span class="user-name font-bold">Dr. Arjun Mehta</span>
-                            <span class="user-status text-xs text-secondary">Senior Cardiologist</span>
-                        </div>
-                        <div class="avatar border-0">
-                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Dr. Arjun Mehta">
+                            <span class="user-name font-bold" id="doctorName">Loading...</span>
+                            <span class="user-status text-xs text-secondary">Doctor</span>
                         </div>
                     </div>
                 </div>
@@ -82,8 +52,9 @@
         </header>
 
         <main class="doctor-content">
-            <div class="top-cards-row">
-                <div class="stat-card card">
+            <div id="viewDashboard">
+                <div class="top-cards-row">
+                    <div class="stat-card card">
                     <div class="stat-card-header">
                         <div class="icon-circle primary-light-bg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
                         <span class="trend-indicator text-success font-bold">+2m</span>
@@ -94,13 +65,14 @@
                     </div>
                 </div>
 
-                <div class="ai-assistant-card card dark-theme">
+                <div class="ai-assistant-card card dark-theme" style="flex: 2;">
                     <div class="ai-header">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline><polyline points="7.5 19.79 7.5 14.6 3 12"></polyline><polyline points="21 12 16.5 14.6 16.5 19.79"></polyline><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                        <h3>AI Clinical Assistant</h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <h3>Incoming Appointments</h3>
                     </div>
-                    <p class="ai-desc">Predicted patient surge for Tuesday between 10 AM - 1 PM. Recommend reviewing Aditi Sharma's lab results (#P-1024) before her 2:30 PM appointment.</p>
-                    <a href="#" class="view-analysis-link">VIEW ANALYSIS <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                    <div id="appointmentsList" style="margin-top: 15px; max-height: 150px; overflow-y: auto;">
+                        <!-- Appointments dynamically loaded here -->
+                    </div>
                 </div>
             </div>
 
@@ -110,7 +82,7 @@
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                         <h2 class="mb-0">Update Medical Record</h2>
                     </div>
-                    <div class="form-actions">
+                    <div class="form-actions" id="formActions" style="display: none;">
                         <button class="btn btn-ghost text-secondary">Discard Changes</button>
                         <button class="btn btn-primary teal-btn">Save & Update Record</button>
                     </div>
@@ -119,28 +91,20 @@
                 <div class="form-grid mt-4">
                     <div class="patient-select-col">
                         <div class="form-group">
-                            <label class="form-label text-xs font-bold text-secondary text-uppercase">SELECT PATIENT</label>
-                            <select class="form-control custom-select bg-light">
-                                <option>#P-1024 - Aditi Sharma</option>
-                            </select>
+                            <label class="form-label text-xs font-bold text-secondary text-uppercase">SEARCH PATIENT BY EMAIL</label>
+                            <div class="d-flex gap-2">
+                                <input type="email" id="searchPatientEmail" class="form-control bg-light" placeholder="patient@example.com">
+                                <button id="searchPatientBtn" class="btn btn-primary teal-btn">Search</button>
+                            </div>
+                            <p id="searchMsg" class="text-xs mt-1" style="color: red; display: none;"></p>
                         </div>
                         
-                        <div class="patient-summary-card bg-light rounded p-3 mt-2">
+                        <div class="patient-summary-card bg-light rounded p-3 mt-2" id="patientInfoCard" style="display: none;">
                             <div class="d-flex align-center gap-3 mb-3">
-                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&q=80" alt="Aditi Sharma" class="rounded-circle" width="48" height="48" style="object-fit: cover;">
+                                <div style="width: 48px; height: 48px; background: #ccc; border-radius: 50%;"></div>
                                 <div>
-                                    <strong class="d-block">Aditi Sharma</strong>
-                                    <span class="text-xs text-secondary">ID: #P-1024</span>
-                                </div>
-                            </div>
-                            <div class="d-flex justify-between mt-2">
-                                <div>
-                                    <span class="text-xs text-secondary d-block">AGE</span>
-                                    <strong>28 Yrs</strong>
-                                </div>
-                                <div>
-                                    <span class="text-xs text-secondary d-block">GENDER</span>
-                                    <strong>Female</strong>
+                                    <strong class="d-block" id="selectedPatientName">Name</strong>
+                                    <span class="text-xs text-secondary" id="selectedPatientId">ID</span>
                                 </div>
                             </div>
                         </div>
@@ -160,47 +124,50 @@
                         </div>
                     </div>
 
-                    <div class="vitals-col">
+                    <div class="vitals-col" id="vitalsSection" style="display: none;">
                         <div class="vitals-cards">
                             <div class="vital-input-card card">
+                                <label class="text-xs font-bold text-secondary text-uppercase">BLOOD GROUP</label>
+                                <div class="vital-value-input mt-2 d-flex align-center">
+                                    <input type="text" id="bloodGroupInput" class="form-control" placeholder="e.g. O+" style="width: 80px;">
+                                </div>
+                            </div>
+                            <div class="vital-input-card card">
                                 <label class="text-xs font-bold text-secondary text-uppercase">BLOOD PRESSURE (BP)</label>
-                                <div class="vital-value-input mt-2">
-                                    <span class="text-2xl font-bold">120/80</span>
+                                <div class="vital-value-input mt-2 d-flex align-center">
+                                    <input type="text" id="bpInput" class="form-control" placeholder="120/80" style="width: 80px;">
                                     <span class="text-sm text-secondary ml-2">mmHg</span>
                                 </div>
-                                <div class="vital-bar bg-light mt-3"><div class="vital-fill teal-bg" style="width: 60%;"></div></div>
                             </div>
                             <div class="vital-input-card card">
                                 <label class="text-xs font-bold text-secondary text-uppercase">HEART RATE</label>
-                                <div class="vital-value-input mt-2">
-                                    <span class="text-2xl font-bold">72</span>
+                                <div class="vital-value-input mt-2 d-flex align-center">
+                                    <input type="number" id="hrInput" class="form-control" placeholder="72" style="width: 80px;">
                                     <span class="text-sm text-secondary ml-2">BPM</span>
                                 </div>
-                                <div class="vital-bar bg-light mt-3"><div class="vital-fill teal-bg" style="width: 40%;"></div></div>
                             </div>
                             <div class="vital-input-card card">
                                 <label class="text-xs font-bold text-secondary text-uppercase">SPO2 LEVEL</label>
-                                <div class="vital-value-input mt-2">
-                                    <span class="text-2xl font-bold">98</span>
+                                <div class="vital-value-input mt-2 d-flex align-center">
+                                    <input type="number" id="spo2Input" class="form-control" placeholder="98" style="width: 80px;">
                                     <span class="text-sm text-secondary ml-2">%</span>
                                 </div>
-                                <div class="vital-bar bg-light mt-3"><div class="vital-fill teal-bg" style="width: 90%;"></div></div>
                             </div>
                         </div>
 
                         <div class="text-inputs-row mt-4">
                             <div class="form-group flex-1">
                                 <label class="form-label text-xs font-bold text-secondary text-uppercase">SYMPTOMS & OBSERVATIONS</label>
-                                <textarea class="form-control bg-light border-0" rows="4">Patient reports mild chest pain and shortness of breath...</textarea>
+                                <textarea id="symptomsInput" class="form-control bg-light border-0" rows="4" placeholder="Enter symptoms..."></textarea>
                             </div>
                             <div class="flex-1 d-flex flex-col gap-3">
                                 <div class="form-group mb-0">
                                     <label class="form-label text-xs font-bold text-secondary text-uppercase">DIAGNOSIS / DISEASE</label>
-                                    <input type="text" class="form-control bg-light border-0" value="E.g. Mild Hypertension, Viral Infection">
+                                    <input type="text" id="diagnosisInput" class="form-control bg-light border-0" placeholder="E.g. Mild Hypertension">
                                 </div>
                                 <div class="form-group mb-0">
                                     <label class="form-label text-xs font-bold text-secondary text-uppercase">PRESCRIBED MEDICATION</label>
-                                    <input type="text" class="form-control bg-light border-0" value="E.g. Amlodipine 5mg OD x 14 days">
+                                    <input type="text" id="medicationInput" class="form-control bg-light border-0" placeholder="E.g. Amlodipine 5mg OD">
                                 </div>
                             </div>
                         </div>
@@ -208,8 +175,9 @@
                 </div>
             </div>
 
-            <div class="patient-management-section card mt-4">
-                <div class="section-top-header">
+            <div id="viewPatients" style="display: none;">
+                <div class="patient-management-section card">
+                    <div class="section-top-header">
                     <div class="d-flex align-center gap-2">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         <h2 class="mb-0">Patient Management</h2>
@@ -229,45 +197,258 @@
                                 <th class="text-right font-bold py-3 px-4">ACTIONS</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr class="border-b">
-                                <td class="py-3 px-4 teal-text font-medium">#P-1024</td>
-                                <td class="py-3 px-4">
-                                    <div class="d-flex align-center gap-2">
-                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=30&q=80" class="rounded-circle" width="24" height="24" style="object-fit: cover;">
-                                        <span class="font-bold">Aditi Sharma</span>
-                                    </div>
-                                </td>
-                                <td class="py-3 px-4 text-secondary">28 / Female</td>
-                                <td class="py-3 px-4 text-secondary">20 Oct 2023</td>
-                                <td class="py-3 px-4"><span class="badge badge-success text-xs px-3 py-1 rounded-full" style="background-color: #6ee7b7; color: white;">STABLE</span></td>
-                                <td class="py-3 px-4 text-right">
-                                    <button class="btn btn-sm text-white" style="background-color: #0f172a; border-radius: 6px;">View Records</button>
-                                </td>
-                            </tr>
-                            <!-- Add more rows if needed to fill space -->
+                        <tbody id="allPatientsBody">
                             <tr>
-                                <td class="py-3 px-4 teal-text font-medium">#P-1025</td>
-                                <td class="py-3 px-4">
-                                    <div class="d-flex align-center gap-2">
-                                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=30&q=80" class="rounded-circle" width="24" height="24" style="object-fit: cover;">
-                                        <span class="font-bold">Rahul Verma</span>
-                                    </div>
-                                </td>
-                                <td class="py-3 px-4 text-secondary">45 / Male</td>
-                                <td class="py-3 px-4 text-secondary">18 Oct 2023</td>
-                                <td class="py-3 px-4"><span class="badge badge-warning text-xs px-3 py-1 rounded-full">REVIEW</span></td>
-                                <td class="py-3 px-4 text-right">
-                                    <button class="btn btn-sm text-white" style="background-color: #0f172a; border-radius: 6px;">View Records</button>
-                                </td>
+                                <td colspan="6" class="text-center py-4">Loading patients...</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+            </div> <!-- Missing closing tag for viewPatients added -->
         </main>
     </div>
 
     <script src="script.js"></script>
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-auth.js";
+        import { doc, getDoc, collection, query, where, getDocs, addDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
+
+        const doctorNameEl = document.getElementById('doctorName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const saveRecordBtn = document.querySelector('.teal-btn'); // Save & Update Record button
+        const formActions = document.getElementById('formActions');
+        const vitalsSection = document.getElementById('vitalsSection');
+        
+        const navDashboard = document.getElementById('navDashboard');
+        const viewDashboard = document.getElementById('viewDashboard');
+        const appointmentsList = document.getElementById('appointmentsList');
+        
+        let currentDoctor = null;
+        let selectedPatient = null;
+
+        // Navigation
+        navDashboard.addEventListener('click', (e) => {
+            e.preventDefault();
+            navDashboard.classList.add('active');
+            viewDashboard.style.display = 'block';
+        });
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth).then(() => window.location.href = 'login.html');
+        });
+
+        // Search logic
+        const searchPatientBtn = document.getElementById('searchPatientBtn');
+        const searchPatientEmail = document.getElementById('searchPatientEmail');
+        const searchMsg = document.getElementById('searchMsg');
+        const patientInfoCard = document.getElementById('patientInfoCard');
+        const selectedPatientName = document.getElementById('selectedPatientName');
+        const selectedPatientId = document.getElementById('selectedPatientId');
+
+        searchPatientBtn.addEventListener('click', async () => {
+            const email = searchPatientEmail.value.trim();
+            if(!email) return;
+            
+            searchMsg.style.display = 'none';
+            patientInfoCard.style.display = 'none';
+            selectedPatient = null;
+
+            try {
+                const q = query(collection(db, "users"), where("email", "==", email), where("role", "==", "patient"));
+                const querySnapshot = await getDocs(q);
+                
+                if(querySnapshot.empty) {
+                    searchMsg.textContent = "No patient found with this email.";
+                    searchMsg.style.display = 'block';
+                } else {
+                    const patientDoc = querySnapshot.docs[0];
+                    selectedPatient = { id: patientDoc.id, ...patientDoc.data() };
+                    
+                    selectedPatientName.textContent = selectedPatient.fullName;
+                    selectedPatientId.textContent = "ID: " + selectedPatient.id.substring(0,8);
+                    patientInfoCard.style.display = 'block';
+                    vitalsSection.style.display = 'block';
+                    formActions.style.display = 'block';
+                }
+            } catch(e) {
+                console.error("Error searching patient:", e);
+                searchMsg.textContent = "Error searching.";
+                searchMsg.style.display = 'block';
+            }
+        });
+
+        // Save Record Logic
+        saveRecordBtn.addEventListener('click', async () => {
+            if(!selectedPatient) {
+                alert("Please search and select a patient first.");
+                return;
+            }
+
+            const bloodGroup = document.getElementById('bloodGroupInput').value;
+            const bp = document.getElementById('bpInput').value;
+            const hr = document.getElementById('hrInput').value;
+            const spo2 = document.getElementById('spo2Input').value;
+            const symptoms = document.getElementById('symptomsInput').value;
+            const diagnosis = document.getElementById('diagnosisInput').value;
+            const medication = document.getElementById('medicationInput').value;
+
+            if(!diagnosis || !symptoms) {
+                alert("Please fill at least Symptoms and Diagnosis.");
+                return;
+            }
+
+            saveRecordBtn.textContent = 'Saving...';
+            saveRecordBtn.disabled = true;
+
+            try {
+                await addDoc(collection(db, "records"), {
+                    patientId: selectedPatient.id,
+                    patientName: selectedPatient.fullName,
+                    doctorId: currentDoctor.uid,
+                    doctorName: currentDoctor.fullName,
+                    bloodGroup: bloodGroup,
+                    bp: bp,
+                    hr: hr,
+                    spo2: spo2,
+                    symptoms: symptoms,
+                    diagnosis: diagnosis,
+                    medication: medication,
+                    timestamp: new Date()
+                });
+                
+                alert("Record updated successfully!");
+                // Clear fields
+                document.getElementById('bloodGroupInput').value = '';
+                document.getElementById('bpInput').value = '';
+                document.getElementById('hrInput').value = '';
+                document.getElementById('spo2Input').value = '';
+                document.getElementById('symptomsInput').value = '';
+                document.getElementById('diagnosisInput').value = '';
+                document.getElementById('medicationInput').value = '';
+                
+            } catch(e) {
+                console.error("Error saving record:", e);
+                alert("Failed to save record.");
+            } finally {
+                saveRecordBtn.textContent = 'Save & Update Record';
+                saveRecordBtn.disabled = false;
+            }
+        });
+
+        const loadPatients = () => {
+            const tbody = document.getElementById('allPatientsBody');
+            if(!currentDoctor) return;
+            
+            const q = query(collection(db, "appointments"), where("doctorId", "==", currentDoctor.uid));
+            onSnapshot(q, (querySnapshot) => {
+                tbody.innerHTML = '';
+                if(querySnapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4">No patients have booked appointments with you yet.</td></tr>';
+                } else {
+                    const seenPatients = new Set();
+                    let hasAccepted = false;
+                    
+                    querySnapshot.forEach(docSnap => {
+                        const app = docSnap.data();
+                        if (app.status === 'accepted') {
+                            hasAccepted = true;
+                            if(!seenPatients.has(app.patientId)) {
+                                seenPatients.add(app.patientId);
+                                const dateDisplay = app.appointmentDate ? `${app.appointmentDate} ${app.appointmentTime || ''}` : (app.timestamp ? new Date(app.timestamp.seconds * 1000).toLocaleDateString() : 'Unknown');
+                                
+                                const safePatientId = app.patientId || 'unknown_id';
+                                tbody.innerHTML += `
+                                    <tr class="border-b">
+                                        <td class="py-3 px-4 teal-text font-medium">${safePatientId.substring(0,8)}</td>
+                                        <td class="py-3 px-4 font-bold">${app.patientName}</td>
+                                        <td class="py-3 px-4 text-secondary">Patient</td>
+                                        <td class="py-3 px-4 text-secondary">${dateDisplay}</td>
+                                        <td class="py-3 px-4"><span class="badge badge-success text-xs px-3 py-1 rounded-full text-uppercase">${app.status}</span></td>
+                                        <td class="py-3 px-4 text-right"><button class="btn btn-sm text-white" style="background-color: #0f172a;">View</button></td>
+                                    </tr>
+                                `;
+                            }
+                        }
+                    });
+
+                    if(!hasAccepted) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4">No accepted appointments yet.</td></tr>';
+                    }
+                }
+            }, (error) => {
+                console.error("Error loading patients:", error);
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Failed to load.</td></tr>';
+            });
+        };
+
+        window.acceptAppointment = async (appId) => {
+            try {
+                await updateDoc(doc(db, "appointments", appId), { status: 'accepted' });
+            } catch(e) { console.error(e); }
+        };
+
+        window.rejectAppointment = async (appId) => {
+            try {
+                await updateDoc(doc(db, "appointments", appId), { status: 'rejected' });
+            } catch(e) { console.error(e); }
+        };
+
+        const loadAppointments = (doctorId) => {
+            const q = query(collection(db, "appointments"), where("doctorId", "==", doctorId));
+            onSnapshot(q, (snapshot) => {
+                appointmentsList.innerHTML = '';
+                let pendingCount = 0;
+                
+                snapshot.forEach(docSnap => {
+                    const app = docSnap.data();
+                    if (app.status === 'pending') {
+                        pendingCount++;
+                        const reqDateStr = app.appointmentDate ? `${app.appointmentDate} ${app.appointmentTime || ''}` : (app.timestamp ? new Date(app.timestamp.seconds * 1000).toLocaleString() : 'Just now');
+                        appointmentsList.innerHTML += `
+                            <div class="d-flex justify-between align-center mb-2" style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px;">
+                                <div>
+                                    <strong class="d-block" style="color: white; font-size: 0.875rem;">${app.patientName}</strong>
+                                    <span style="color: #94a3b8; font-size: 0.75rem;">Requested for: ${reqDateStr}</span>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm" style="background: #22c55e; color: white;" onclick="window.acceptAppointment('${docSnap.id}')">Accept</button>
+                                    <button class="btn btn-sm" style="background: #ef4444; color: white;" onclick="window.rejectAppointment('${docSnap.id}')">Reject</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                if(pendingCount === 0) {
+                    appointmentsList.innerHTML = '<p class="text-secondary" style="font-size: 0.875rem;">No incoming appointments.</p>';
+                }
+            }, (err) => {
+                console.error("Error loading incoming appointments:", err);
+                appointmentsList.innerHTML = '<p class="text-danger" style="font-size: 0.875rem;">Failed to load.</p>';
+            });
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    if(userData.role !== 'doctor') {
+                        window.location.href = 'patient-dashboard.html';
+                    }
+                    currentDoctor = userData;
+                    currentDoctor.uid = user.uid; // Explicitly set uid from auth user
+                    doctorNameEl.textContent = "Dr. " + userData.fullName;
+                }
+                loadPatients();
+                loadAppointments(user.uid);
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
 </body>
 </html>
